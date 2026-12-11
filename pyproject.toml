@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovds"
+version = "1.0.0"
+description = "Clean modular pipeline for Open-Vocabulary Object Detection and Promptable Segmentation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "torch>=2.1.0",
+    "transformers>=4.40.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.4.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+env/
+.conda/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Outputs & local scratch
+outputs/
+*.log
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.ruff_cache/
