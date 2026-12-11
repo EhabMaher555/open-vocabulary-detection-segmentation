@@ -340,6 +340,11 @@
     width: min(980px, 100%);
   }
 
+  .hud-panel.compact {
+    width: min(465px, 100%);
+    padding: 20px 24px;
+  }
+
   .hud-panel.medium {
     width: min(820px, 100%);
   }
@@ -702,13 +707,13 @@
     background: rgba(4, 7, 13, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
-    padding: 13px 15px;
+    padding: 11px 14px;
     font-family: var(--font-mono);
     font-size: 11.5px;
-    line-height: 1.48;
+    line-height: 1.42;
     color: #d7e3f4;
     overflow-x: auto;
-    max-height: 295px;
+    max-height: 205px;
     user-select: text;
     white-space: pre;
   }
@@ -758,20 +763,22 @@
   /* === BOTTOM HUD NAVIGATION DOCK === */
   .hud-dock {
     position: fixed;
-    bottom: 18px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 35;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 16px;
+    gap: 10px;
+    max-width: calc(100vw - 24px);
+    padding: 7px 14px;
     border-radius: 999px;
     background: var(--panel-bg-strong);
     border: 1px solid var(--panel-border);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
   }
 
   .nav-arrow {
@@ -801,10 +808,10 @@
   .progress-pips {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }
   .pip {
-    width: 22px;
+    width: 18px;
     height: 6px;
     border-radius: 999px;
     border: none;
@@ -813,7 +820,7 @@
     transition: all 0.25s ease;
   }
   .pip.active {
-    width: 36px;
+    width: 30px;
     background: var(--accent-primary);
     box-shadow: 0 0 12px var(--accent-primary);
   }
@@ -822,8 +829,9 @@
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-muted);
-    padding-left: 6px;
+    padding-left: 8px;
     border-left: 1px solid rgba(255, 255, 255, 0.12);
+    white-space: nowrap;
   }
 
   /* === SLIDE OVERVIEW MODAL === */
@@ -876,8 +884,10 @@
 
   /* === RESPONSIVE === */
   @media (max-width: 900px) {
-    .slides-viewport { padding: 68px 14px 78px; }
-    .slide { inset: 68px 14px 78px; justify-content: center !important; }
+    .hud-topbar { top: 12px; left: 12px; right: 12px; }
+    .hud-chip, .theme-toggle, .hud-icon-btn { padding: 6px 10px; font-size: 11px; white-space: nowrap; }
+    .slides-viewport { padding: 64px 14px 76px; }
+    .slide { inset: 64px 14px 76px; justify-content: center !important; }
     .hud-panel { padding: 18px 18px; }
     .grid-2, .grid-3, .stat-row { grid-template-columns: 1fr; }
     .bar-row { grid-template-columns: 130px 1fr 52px; }
@@ -925,16 +935,16 @@
 
     <!-- LIVE CV OVERLAY (ACTIVE ON SLIDE 5 WHEN ENABLED) -->
     <div class="cv-overlay-layer" id="cv-overlay-layer">
-      <div class="cv-bbox" data-prompt="sports car" style="left: 55%; top: 53%; width: 32%; height: 32%; --c: #00e5ff;">
+      <div class="cv-bbox" data-prompt="sports car" style="left: 48.5%; top: 51%; width: 41%; height: 34%; --c: #00e5ff;">
         <span class="cv-bbox-tag">sports car · 0.94</span>
       </div>
-      <div class="cv-bbox" data-prompt="person in hoodie" style="left: 69%; top: 29%; width: 14%; height: 61%; --c: #ff2e93;">
+      <div class="cv-bbox" data-prompt="person in hoodie" style="left: 69.5%; top: 28%; width: 13.5%; height: 61%; --c: #ff2e93;">
         <span class="cv-bbox-tag">person in hoodie · 0.91</span>
       </div>
-      <div class="cv-bbox" data-prompt="traffic light" style="left: 30%; top: 36%; width: 7%; height: 11%; --c: #ffbe3d;">
-        <span class="cv-bbox-tag">traffic light · 0.86</span>
+      <div class="cv-bbox" data-prompt="palm tree" style="left: 64.5%; top: 15%; width: 10.5%; height: 34%; --c: #ffbe3d;">
+        <span class="cv-bbox-tag">palm tree · 0.87</span>
       </div>
-      <div class="cv-bbox" data-prompt="skyscraper" style="left: 51%; top: 2%; width: 31%; height: 47%; --c: #38f29e;">
+      <div class="cv-bbox" data-prompt="skyscraper" style="left: 51.5%; top: 11%; width: 29%; height: 34%; --c: #38f29e;">
         <span class="cv-bbox-tag">skyscraper · 0.89</span>
       </div>
     </div>
@@ -1113,31 +1123,29 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: INTERACTIVE PIPELINE DEMO (Character & Car on Right -> HUD Left) -->
+      <!-- SLIDE 5: INTERACTIVE PIPELINE DEMO (Character & Car on Right -> Compact HUD Left) -->
       <section class="slide align-left" data-slide="5" data-title="Interactive Urban Scan">
-        <div class="hud-panel">
+        <div class="hud-panel compact">
           <div class="mission-tag">Mission 05 // Interactive Inference Walkthrough</div>
           <h2 class="slide-title">Prompt &rarr; Box &rarr; <span class="accent-green">Pixel Mask</span></h2>
-          <p class="lead">
-            Toggle arbitrary natural-language queries below to preview how our <code>OpenVocabPipeline</code> localizes objects directly inside this urban scene:
+          <p class="lead" style="font-size: 13.5px; margin-bottom: 12px;">
+            Toggle arbitrary natural-language queries below to preview how <code>OpenVocabPipeline</code> localizes objects on the right side of this urban scene:
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;" id="prompt-pills">
+          <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;" id="prompt-pills">
             <button class="prompt-pill active" data-prompt="sports car">sports car</button>
             <button class="prompt-pill active" data-prompt="person in hoodie">person in hoodie</button>
-            <button class="prompt-pill active" data-prompt="traffic light">traffic light</button>
+            <button class="prompt-pill active" data-prompt="palm tree">palm tree</button>
             <button class="prompt-pill active" data-prompt="skyscraper">skyscraper</button>
           </div>
-          <div class="grid-2">
-            <div class="hud-card">
-              <h3>1. Prompt Normalization</h3>
-              <p><code>normalize_prompts()</code> deduplicates and formats queries into period-separated captions for cross-attention.</p>
-            </div>
-            <div class="hud-card">
-              <h3>2. Threshold + NMS</h3>
-              <p>Filters boxes by <code>box_threshold=0.30</code>, then runs <code>non_max_suppression(iou=0.50)</code>.</p>
-            </div>
+          <div class="hud-card" style="margin-bottom: 10px;">
+            <h3>1. Prompt Normalization</h3>
+            <p><code>normalize_prompts()</code> deduplicates and formats queries into period-separated captions for cross-attention.</p>
           </div>
-          <div class="btn-row">
+          <div class="hud-card">
+            <h3>2. Threshold + NMS</h3>
+            <p>Filters boxes by <code>box_threshold=0.30</code>, then runs <code>non_max_suppression(iou=0.50)</code> before SAM masking.</p>
+          </div>
+          <div class="btn-row" style="margin-top: 12px;">
             <button class="cta-btn" id="btn-toggle-scan">&#9673; Toggle Live Detections</button>
           </div>
         </div>
@@ -1221,10 +1229,10 @@
 
       <!-- SLIDE 8: CLEAN CODE & GITHUB LINK (Protagonist on Far Left -> Wide Code HUD Right) -->
       <section class="slide align-right" data-slide="8" data-title="Clean Code &amp; Execution">
-        <div class="hud-panel wide">
-          <div class="mission-tag">Mission 08 // Clean Code Implementation &amp; Execution</div>
-          <h2 class="slide-title">Modular <span class="accent-text">Clean Code</span> (<code>ovds</code> Package)</h2>
-          <p class="lead">
+        <div class="hud-panel wide" style="padding: 20px 26px;">
+          <div class="mission-tag" style="margin-bottom: 8px;">Mission 08 // Clean Code Implementation &amp; Execution</div>
+          <h2 class="slide-title" style="margin-bottom: 6px;">Modular <span class="accent-text">Clean Code</span> (<code>ovds</code> Package)</h2>
+          <p class="lead" style="font-size: 13.5px; margin-bottom: 10px;">
             Engineered with strict typing, immutable configuration dataclasses, protocol-based detector/segmenter backends, class-aware NMS, and verified unit tests (<strong>8/8 passing</strong> via <code>python -m unittest</code>).
           </p>
           <div class="code-tabs">
@@ -1335,7 +1343,7 @@ def main(argv: list[str] | None = None) -&gt; int:
         pipeline = OpenVocabPipeline(config=config)
         source_image = args.image</pre>
 
-          <div class="btn-row">
+          <div class="btn-row" style="margin-top: 12px;">
             <a class="cta-btn" href="https://colab.research.google.com/github/EhabMaher555/open-vocabulary-detection-segmentation/blob/main/notebooks/open_vocabulary_demo.ipynb" target="_blank" rel="noopener">&#9654; Run Live in Google Colab</a>
             <a class="cta-btn secondary" href="https://github.com/EhabMaher555/open-vocabulary-detection-segmentation" target="_blank" rel="noopener">&#128279; Open GitHub Repository</a>
             <a class="cta-btn secondary" href="https://github.com/EhabMaher555/open-vocabulary-detection-segmentation/blob/main/src/ovds/pipeline.py" target="_blank" rel="noopener">View pipeline.py</a>
@@ -1514,7 +1522,13 @@ def main(argv: list[str] | None = None) -&gt; int:
   function goToSlide(num) {
     const target = Math.max(1, Math.min(totalSlides, num));
     currentSlide = target;
-    slides.forEach((el, idx) => el.classList.toggle('active', idx + 1 === target));
+    window.scrollTo(0, 0);
+    slides.forEach((el, idx) => {
+      const isCurrent = idx + 1 === target;
+      el.classList.toggle('active', isCurrent);
+      const panel = el.querySelector('.hud-panel');
+      if (panel) panel.scrollTop = 0;
+    });
     Array.from(pipsEl.children).forEach((pip, idx) => pip.classList.toggle('active', idx + 1 === target));
     Array.from(overviewGrid.children).forEach((tile, idx) => tile.classList.toggle('current', idx + 1 === target));
     counterEl.textContent = `${String(target).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
